@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --maroon: #4a101b;
+  --burgundy: #651c2c;
+  --gold: #b08d57;
+  --ivory: #f5ebd8;
+  --parchment: #e9d8b5;
+  --brown: #39251d;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html {
+  background: #2b080f;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--maroon);
+  color: var(--ivory);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid #d9bc82;
+  outline-offset: 3px;
+}
+
+/* ── Aged parchment sheet ─────────────────────────────────────────────── */
+.parchment {
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(ellipse at 18% 6%, rgba(255, 249, 228, 0.65), transparent 55%),
+    radial-gradient(ellipse at 85% 95%, rgba(120, 78, 30, 0.2), transparent 58%),
+    url('./assets/stain.webp'),
+    var(--noise);
+  background-size: auto, auto, 512px 512px, 240px 240px;
+  box-shadow:
+    inset 0 0 70px rgba(98, 62, 22, 0.38),
+    inset 0 0 8px rgba(98, 62, 22, 0.35);
+}
+
+/* Supplied gold floral corner (src/assets/svg/floral-corner.svg), original 8.25 : 5.95 proportions */
+.floral-corner {
+  display: block;
+  aspect-ratio: 8.25 / 5.95;
+  background: url('./assets/svg/floral-corner.svg') no-repeat center / 100% 100%;
+}
+
+/* ── Rolled paper cylinder ────────────────────────────────────────────── */
+.roll {
+  background-color: #e6d3a8;
+  background-image:
+    linear-gradient(
+      180deg,
+      #6e5128 0%,
+      #b99a62 9%,
+      #e9d8b0 26%,
+      #f6ecd2 42%,
+      #ead9b0 58%,
+      #c6a86f 82%,
+      #86683a 100%
+    ),
+    var(--noise);
+  background-size: auto, 240px 240px;
+  background-blend-mode: normal, multiply;
+}
+
+/* ── Gold lettering (antique, understated) ────────────────────────────── */
+.gold-text {
+  background-image: linear-gradient(100deg, #6e4f24 0%, #9d7a3d 38%, #b8924a 50%, #9d7a3d 62%, #6e4f24 100%);
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 246, 220, 0.55));
+}
+.gold-text-light {
+  background-image: linear-gradient(100deg, #d4b070 0%, #ecd69e 40%, #f8eac4 50%, #ecd69e 60%, #d4b070 100%);
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.shimmer {
+  /* two slow passes, then rest – never a constant flicker */
+  animation: shimmer 6s ease-in-out 1.2s 2 both;
+}
+@keyframes shimmer {
+  0%,
+  55% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -20% 0;
+  }
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+.glow-breathe {
+  animation: glow-breathe 7s ease-in-out infinite;
+}
+
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+.cue-bob {
+  animation: cue-bob 2.2s ease-in-out infinite;
+}
+
+/* gold glint drifting across the wax seal, masked to the seal's own silhouette */
+.seal-sheen {
+  -webkit-mask-image: var(--seal);
+  mask-image: var(--seal);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  background-image: linear-gradient(
+    112deg,
+    transparent 40%,
+    rgba(255, 244, 210, 0.5) 50%,
+    transparent 60%
+  );
+  background-size: 300% 100%;
+  background-position: 120% 0;
+  mix-blend-mode: soft-light;
+  animation: seal-sheen 8s ease-in-out 3;
+}
+@keyframes seal-sheen {
+  0% {
+    background-position: 120% 0;
+  }
+  26%,
+  100% {
+    background-position: -20% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-sheen {
+    animation: none;
+    background-position: 40% 0;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .shimmer,
+  .glow-breathe,
+  .cue-bob {
+    animation: none;
+  }
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.close-pulse { animation: close-pulse 2.6s ease-out infinite; }
+@keyframes close-pulse {
+  0% { opacity: .8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.18, 1.45); }
+}
+@media (prefers-reduced-motion: reduce) { .close-pulse { animation: none; opacity: .5; } }
+
+/* closing screen: smaller lower corners so they never crowd the share button */
+[data-finale] .corner-b { width: clamp(84px, 21vmin, 170px); opacity: 0.7; }
+@media (max-height: 700px) { [data-finale] .corner-b { display: none; } }
+
+/* Gold-framed button, in the spirit of uiverse.io/vinodjangid07/pink-cheetah-68 (MIT) */
+.gold-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-width: 15.5rem;
+  height: 3.1rem;
+  padding: 0 1.6rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #ffd277;
+  font-family: 'Cinzel', serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: linear-gradient(to right, #77530a, #ffd277, #77530a, #77530a, #ffd277, #77530a);
+  background-size: 250%;
+  background-position: left;
+  transition: background-position 1s, transform 0.2s;
+  overflow: hidden;
+}
+.gold-btn::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 8px;
+  background: #4a101b;
+  transition: background 0.6s;
+}
+.gold-btn > * { position: relative; z-index: 1; }
+.gold-btn:hover { background-position: right; }
+.gold-btn:hover::before { background: #651c2c; }
+.gold-btn:active { transform: scale(0.97); }
+.gold-btn:disabled { opacity: 0.7; cursor: progress; }
+.gold-btn:focus-visible { outline: 2px solid #ffd277; outline-offset: 3px; }
+
+.gold-btn { text-decoration: none; -webkit-tap-highlight-color: transparent; will-change: transform; }
+.gold-btn-lg { height: 3.5rem; min-width: 17rem; font-size: 0.8rem; }
+.gold-btn-sm { height: 2.4rem; min-width: 0; padding: 0 1.2rem; font-size: 0.66rem; }
+@media (prefers-reduced-motion: reduce) { .gold-btn { transition: none; } }
+
+/* ── Parchment border ─────────────────────────────────────────────────── */
+.scroll-frame {
+  border: 2px solid transparent;
+  border-image: linear-gradient(135deg, #7a5a2c, #c9a661 28%, #8f6c32 50%, #d9bc82 72%, #7a5a2c) 1;
+  box-shadow: 0 0 0 1px rgba(255, 246, 220, 0.35), inset 0 0 0 1px rgba(255, 246, 220, 0.25);
+}
+
+
+/* Phones and tablets: drop the effects that repaint every frame so scrolling and the unroll stay fluid. */
+@media (pointer: coarse) {
+  .gold-text { filter: none; }
+  .shimmer { animation: none; }
+  .glow-breathe { animation: none; opacity: 0.7; }
+  .seal-sheen { display: none; }
+  .gold-btn { will-change: auto; }
+}
